@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI &amp; Innovation Club</title>
+<meta name="description" content="A student club for people who want to learn, build and ship things with AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a student club's website, confident and curious, never salesy
+   IDEA a scientific plate from a lab notebook: the club drawn as a neural network
+   PICTURE a large network diagram, inputs to outputs, layers named for what members do, a signal pulsing through
+   COLOUR white ground, ink #10131a, carmine #c1121f accent, prussian #0b4f8a support; night #0f1217
+   TYPE Literata 600 display + Literata text
+   LAYOUT laptop: title across the top, plate full width beneath; phone: title, plate, join button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#4a5060,#a4abba);--rule:light-dark(#d9dce3,#2a303b);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--tint:light-dark(#f1f5fa,#161b23);--blueband:light-dark(#0b4f8a,#0a2c4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--blue)}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:36em}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:6px;background:var(--red);color:#fff;font:600 16px Literata,Georgia,serif;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo svg{width:30px;height:30px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav .links a{color:var(--ink);text-decoration:none;font-size:15.5px;padding:8px 0}
+nav .links a:hover{color:var(--red)}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+/* hero */
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.fig{position:relative;height:clamp(340px,42vw,470px);margin-top:28px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 14px Literata,Georgia,serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:14px;color:var(--mute);padding:10px 0 0}
+.pulse{fill:var(--red)}
+/* sections */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.grid4 .ico{width:56px;height:56px;margin-bottom:12px}
+.grid4 p{color:var(--mute);font-size:16px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 56px}
+.tint{background:var(--tint)}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:6px 24px;padding:18px 0;border-top:1px solid var(--rule);align-items:baseline}
+.events li:last-child{border-bottom:1px solid var(--rule)}
+.when{font-weight:700;font-size:22px;line-height:1.1;white-space:nowrap}
+.when small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+.events p{color:var(--mute);margin:0;font-size:16px}
+.tag{font-size:14px;color:var(--blue);white-space:nowrap}
+.tag.big{color:var(--red);font-weight:600}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.proj{border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--bg)}
+.proj svg{display:block;width:100%;height:150px;background:var(--tint)}
+.proj div{padding:16px 18px 18px}
+.proj p{color:var(--mute);font-size:15.5px;margin:0}
+.proj .stack{font-size:14px;color:var(--blue);margin-top:10px}
+.join{background:var(--blueband);color:#fff}
+.join .lede{color:#d6e4f2}
+.join a{color:#fff}
+.join ul{padding-left:20px;margin:16px 0 0}
+.join li{margin-bottom:6px}
+form{display:grid;gap:14px;background:var(--bg);color:var(--ink);padding:24px;border-radius:10px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+input,select,textarea{width:100%;font:16px Literata,Georgia,serif;padding:11px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:flex;align-items:center;gap:8px;font-weight:400;border:1.5px solid var(--rule);border-radius:999px;padding:8px 14px;margin:0;cursor:pointer;min-height:44px}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--red)}
+.ok{display:none;background:var(--tint);border-left:4px solid var(--red);padding:14px 16px;border-radius:4px}
+.err{color:var(--red);font-size:14px;min-height:1em}
+details{border-top:1px solid var(--rule);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{font-weight:600;font-size:18px;cursor:pointer;min-height:32px}
+details p{color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--rule);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.note{font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.projects{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .top{grid-template-columns:minmax(0,1fr)}nav .links{order:3;width:100%;gap:2px 16px}}
+@media(max-width:600px){.grid4,.projects,.row2{grid-template-columns:minmax(0,1fr)}.events li{grid-template-columns:minmax(0,1fr)}.when{font-size:20px}form{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><g stroke="currentColor" stroke-width="1.4" fill="none"><path d="M6 8L15 15L6 22M15 15L24 8M15 15L24 22"/></g><circle cx="6" cy="8" r="3.2" fill="var(--blue)"/><circle cx="6" cy="22" r="3.2" fill="var(--blue)"/><circle cx="15" cy="15" r="3.8" fill="var(--red)"/><circle cx="24" cy="8" r="3.2" fill="var(--blue)"/><circle cx="24" cy="22" r="3.2" fill="var(--blue)"/></svg>AI &amp; Innovation Club</a>
+    <div class="links"><a href="#about">About</a><a href="#events">Events</a><a href="#projects">Projects</a><a href="#faq">FAQ</a></div>
+    <a class="btn" href="#join">Join us</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <h1>Learn AI by building things with it.</h1>
+      <div>
+        <p class="lede">We're a student club for anyone curious about artificial intelligence. You don't need any experience. Come to weekly workshops, join a project team, and show your work at the end of term.</p>
+        <div class="acts"><a class="btn" href="#join">Become a member</a><a class="btn ghost" href="#events">See upcoming events</a></div>
+      </div>
+    </div>
+    <div class="fig" id="plate" role="img" aria-label="Diagram of the club as a neural network: curiosity flows through learning and building layers out to shipped projects and new ideas."><svg id="net"></svg></div>
+    <p class="cap">Plate 1. How a semester works: you bring curiosity, and we help you turn it into something you can demo.</p>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>What we do every week</h2>
+    <div class="grid4">
+      <div>
+        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="30" rx="3" fill="var(--tint)" stroke="var(--blue)" stroke-width="2"/><path d="M14 32l8-10 7 7 6-8 7 11" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 48h12M28 40v8" stroke="var(--blue)" stroke-width="2"/></svg>
+        <h3>Workshops</h3>
+        <p>Hands-on sessions every Thursday, from your first Python notebook to fine-tuning models and building agents. Bring a laptop.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><circle cx="18" cy="20" r="7" fill="var(--blue)"/><circle cx="38" cy="20" r="7" fill="var(--red)"/><path d="M6 46c0-8 5-13 12-13s12 5 12 13M26 46c0-8 5-13 12-13s12 5 12 13" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/></svg>
+        <h3>Project teams</h3>
+        <p>Small teams of three to five spend the semester building one real thing, with an upper-year mentor and a demo at the end.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 6l5 14h15l-12 9 5 15-13-9-13 9 5-15-12-9h15z" fill="var(--tint)" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="27" r="4" fill="var(--blue)"/></svg>
+        <h3>Hack nights</h3>
+        <p>Monthly evenings to prototype wild ideas fast, with food. Our 24-hour hackathon in February is the biggest one.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="22" y="8" width="12" height="22" rx="6" fill="var(--blue)"/><path d="M15 26a13 13 0 0026 0M28 39v9M20 48h16" fill="none" stroke="var(--ink)" stroke-width="2.2"/><circle cx="44" cy="12" r="4" fill="var(--red)"/></svg>
+        <h3>Talks &amp; ethics</h3>
+        <p>Guests from research labs and startups, plus reading-group debates about bias, safety and what AI should or shouldn't do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="events">
+  <div class="wrap split">
+    <div>
+      <h2>Upcoming events</h2>
+      <p class="lede">Everything is free and open to all students. Members get first pick of hackathon spots and project teams.</p>
+      <p class="note">Dates, rooms and names on this page are sample content. Replace them with your club's real details.</p>
+    </div>
+    <ul class="events" id="eventList"></ul>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects members are building</h2>
+    <div class="projects" id="projList"></div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap split">
+    <div>
+      <h2>Join the club</h2>
+      <p class="lede">Membership is free. Sign up to get the weekly email, Discord access and an invite to the next project-team kickoff.</p>
+      <ul>
+        <li>No coding experience needed, and every major is welcome.</li>
+        <li>Come to as many or as few sessions as you like.</li>
+        <li>Questions? Email <a href="mailto:aiclub@example.edu">aiclub@example.edu</a></li>
+      </ul>
+    </div>
+    <form id="joinForm" novalidate>
+      <div class="row2">
+        <div><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div><label for="fEmail">School email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row2">
+        <div><label for="fYear">Year</label><select id="fYear" name="year"><option>First year</option><option>Second year</option><option>Third year</option><option>Fourth year</option><option>Graduate</option></select></div>
+        <div><label for="fMajor">Major</label><input id="fMajor" name="major" placeholder="Any major"></div>
+      </div>
+      <div>
+        <label id="intLbl">I'm interested in</label>
+        <div class="chk" role="group" aria-labelledby="intLbl">
+          <label><input type="checkbox" id="iW" value="Workshops" checked>Workshops</label>
+          <label><input type="checkbox" id="iP" value="Project teams">Project teams</label>
+          <label><input type="checkbox" id="iH" value="Hackathon">Hackathon</label>
+          <label><input type="checkbox" id="iT" value="Talks">Talks</label>
+        </div>
+      </div>
+      <div><label for="fIdea">An idea you'd love to build (optional)</label><textarea id="fIdea" name="idea" placeholder="An app that tells me which dining hall has the shortest line…"></textarea></div>
+      <p class="err" id="fErr" aria-live="polite"></p>
+      <button class="btn" type="submit">Sign me up</button>
+      <div class="ok" id="fOk" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap split">
+    <h2>Questions people ask</h2>
+    <div>
+      <details open><summary>Do I need to know how to code?</summary><p>No. The first workshops start from zero, and many project teams need designers, writers and people who know the problem the project is solving.</p></details>
+      <details><summary>How much time does it take?</summary><p>Workshops run about 90 minutes a week. Project teams usually spend 3 to 5 hours a week, and that work goes up near demo night.</p></details>
+      <details><summary>Does it cost anything?</summary><p>No. Membership, events and food at hack nights are free. We cover API credits for project teams through club funding.</p></details>
+      <details><summary>Can I join in the middle of the semester?</summary><p>Yes. Workshops are self-contained, and the recordings and notebooks are shared on our Discord so you can catch up.</p></details>
+      <details><summary>Can I propose a project?</summary><p>Yes. Pitch it at the team kickoff in January, and if three or more people want to build it, it becomes a team.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">AI &amp; Innovation Club</strong><br>Student Union, Room 214. Thursdays, 6–7:30 pm.</div>
+    <div>Email: aiclub@example.edu<br>Discord, Instagram and GitHub: @aiinnovationclub</div>
+    <div>A student-run organization.<br>© 2026 AI &amp; Innovation Club</div>
+  </div>
+</footer>
+
+<script>
+{
+const events=[
+  {d:"Dec 9",w:"Wed, 6 pm",t:"End-of-term demo night",p:"Fall project teams show what they shipped. Pizza and voting for the crowd favourite.",tag:"Room 214"},
+  {d:"Jan 21",w:"Thu, 6 pm",t:"Spring kickoff and team pitches",p:"Meet the club, hear project pitches and pick a team for the semester.",tag:"Room 214"},
+  {d:"Jan 28",w:"Thu, 6 pm",t:"Workshop: your first AI app",p:"Call a language model from Python and build a small chatbot in 90 minutes.",tag:"Bring a laptop"},
+  {d:"Feb 6–7",w:"Sat–Sun",t:"Build-a-thon 2027",p:"24 hours to build something useful with AI. Teams up to four, prizes for three tracks.",tag:"Registration opens Jan 21",big:1},
+  {d:"Feb 18",w:"Thu, 6 pm",t:"Reading group: AI and fairness",p:"A short reading and an open discussion on bias in automated decisions.",tag:"Library seminar room"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('eventList').innerHTML=events.map(e=>`<li><div class="when">${esc(e.d)}<small>${esc(e.w)}</small></div><div><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p></div><span class="tag${e.big?' big':''}">${esc(e.tag)}</span></li>`).join('');
+
+const projects=[
+  {t:"Study buddy",p:"A tutor that quizzes you from your own lecture notes and tracks which topics you keep missing.",s:"Python · LLM API · React",k:0},
+  {t:"Campus sign reader",p:"A phone app that reads posters and signs aloud for students with low vision.",s:"Vision model · Swift",k:1},
+  {t:"Dining hall forecast",p:"Predicts how busy each dining hall will be in the next hour from card-swipe trends.",s:"Time series · scikit-learn",k:2}
+];
+const art=[
+  `<rect x="0" y="0" width="300" height="150" fill="none"/><g fill="var(--bg)" stroke="var(--blue)" stroke-width="2"><rect x="70" y="28" width="160" height="96" rx="6"/></g><path d="M86 52h90M86 70h120M86 88h70" stroke="var(--rule)" stroke-width="6" stroke-linecap="round"/><circle cx="208" cy="102" r="16" fill="var(--red)"/><path d="M200 102l6 6 10-12" fill="none" stroke="#fff" stroke-width="3"/>`,
+  `<rect x="118" y="18" width="64" height="118" rx="10" fill="var(--ink)"/><rect x="124" y="28" width="52" height="92" rx="3" fill="var(--bg)"/><rect x="132" y="44" width="36" height="24" fill="var(--blue)"/><path d="M132 80h36M132 90h26M132 100h32" stroke="var(--rule)" stroke-width="4"/><path d="M200 60q14 15 0 30M212 50q24 25 0 50" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>`,
+  `<path d="M40 120h220" stroke="var(--rule)" stroke-width="2"/>${[30,52,80,96,70,44,60,88,110,74].map((h,i)=>`<rect x="${50+i*21}" y="${120-h}" width="14" height="${h}" fill="${i===8?'var(--red)':'var(--blue)'}" opacity="${i===8?1:.75}"/>`).join('')}`
+];
+document.getElementById('projList').innerHTML=projects.map(p=>`<article class="proj"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art[p.k]}</svg><div><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p><div class="stack">${esc(p.s)}</div></div></article>`).join('');
+
+/* the plate: a small neural network, layers named for the club's semester */
+const s=document.getElementById('net');
+const layers=[{n:3,l:"Curiosity"},{n:5,l:"Learn"},{n:5,l:"Build"},{n:4,l:"Test"},{n:2,l:"Ship"}];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<520,padX=narrow?30:70,top=46,bot=26;
+  const xs=layers.map((_,i)=>padX+i*(W-2*padX)/(layers.length-1));
+  const pts=layers.map((L,i)=>Array.from({length:L.n},(_,j)=>[xs[i],top+(j+1)*(H-top-bot)/(L.n+1)]));
+  const r=narrow?9:Math.min(15,H/30);
+  seed=7;let edges='',ids=[];
+  for(let i=0;i<pts.length-1;i++)for(const a of pts[i])for(const b of pts[i+1]){const w=rnd();edges+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${w>.82?'var(--red)':'var(--blue)'}" stroke-opacity="${w>.82?.85:.22+w*.25}" stroke-width="${w>.82?2:1}"/>`}
+  /* one route the pulse follows */
+  const route=[pts[0][1],pts[1][2],pts[2][1],pts[3][2],pts[4][0]];
+  const rd='M'+route.map(p=>p.join(' ')).join('L');
+  const nodes=pts.map((col,i)=>col.map(([x,y],j)=>`<circle cx="${x+2}" cy="${y+3}" r="${r}" fill="var(--ink)" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${i===layers.length-1?'var(--red)':'var(--bg)'}" stroke="${i===layers.length-1?'var(--red)':'var(--blue)'}" stroke-width="2"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.32}" fill="${i===layers.length-1?'#fff':'var(--blue)'}" opacity=".55"/>`).join('')).join('');
+  const labels=layers.map((L,i)=>`<text x="${xs[i]}" y="24" text-anchor="${i===0?'start':i===layers.length-1?'end':'middle'}" dx="${i===0?-r:i===layers.length-1?r:0}" fill="${i===layers.length-1?'var(--red)':'var(--ink)'}">${narrow&&L.l.length>6?L.l.slice(0,5)+'.':L.l}</text>`).join('');
+  s.innerHTML=`${edges}<path id="route" d="${rd}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>${nodes}${labels}<circle class="pulse" r="${r*.55}"><animateMotion dur="4.5s" repeatCount="indefinite" path="${rd}"/></circle>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* join form: no server yet, so keep the sign-up in this browser and say so */
+const f=document.getElementById('joinForm'),err=document.getElementById('fErr'),ok=document.getElementById('fOk');
+f.addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const E=f.elements,name=E.name.value.trim(),email=E.email.value.trim();
+  if(!name){err.textContent='Please add your name.';E.name.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Please add a valid email address.';E.email.focus();return}
+  err.textContent='';
+  const picks=[...f.querySelectorAll('.chk input:checked')].map(c=>c.value);
+  try{localStorage.setItem('aiclub-signup',JSON.stringify({name,email,year:E.year.value,major:E.major.value,picks,idea:E.idea.value,at:new Date().toString()}))}catch(e){}
+  ok.style.display='block';
+  ok.textContent=`Thanks, ${name}! This form isn't connected to a mailing list yet, so to finish joining, email aiclub@example.edu from ${email}.`;
+});
+}
+</script>
+</body>
+</html>
