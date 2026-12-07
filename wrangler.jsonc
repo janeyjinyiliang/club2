@@ -1,0 +1,10 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "ai-innovation-club",
+	"compatibility_date": "2026-12-06",
+	// Static site: Cloudflare serves the files in ./public, no Worker script needed
+	"assets": {
+		"directory": "./public",
+		"not_found_handling": "404-page"
+	}
+}
