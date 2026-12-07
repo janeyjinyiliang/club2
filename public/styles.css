@@ -1,10 +1,10 @@
 /* VOICE occasion: a student club's website, confident and curious, never salesy
    IDEA a scientific plate from a lab notebook: the club drawn as a neural network
    PICTURE a large network diagram, inputs to outputs, layers named for what members do, a signal pulsing through
-   COLOUR white ground, ink #10131a, carmine #c1121f accent, prussian #0b4f8a support; night #0f1217
+   COLOUR pale blue ground, ink #10131a, carmine #c1121f accent, prussian #0b4f8a support; night #0f1217
    TYPE Literata 600 display + Literata text
    LAYOUT laptop: title across the top, plate full width beneath; phone: title, plate, join button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#4a5060,#a4abba);--rule:light-dark(#d9dce3,#2a303b);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--tint:light-dark(#f1f5fa,#161b23);--blueband:light-dark(#0b4f8a,#0a2c4d)}
+:root{color-scheme:light dark;--bg:light-dark(#e8f1fb,#0b1a2e);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#4a5060,#a4abba);--rule:light-dark(#c5d4e6,#24384f);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--tint:light-dark(#d6e5f5,#12243b);--blueband:light-dark(#0b4f8a,#0a2c4d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
